@@ -69,8 +69,9 @@ claude plugin validate --strict .    # plugin manifest
 - Front matter needs `name` and `description`; a skill's `name` must match its folder name.
 - Agents are read-only. They use `Read`, `Grep` and `Glob` and never edit files. Keep it
   that way - people grant these agents access to their work.
-- Write in English. The agents answer in whatever language the user writes in; the source
-  stays English so everyone can review it.
+- Write in English - source files, commit messages, issues and pull requests. The agents
+  answer in whatever language the user writes in, but the project's own language is English
+  so everyone can review it.
 - One topic per pull request.
 
 ## Tone
