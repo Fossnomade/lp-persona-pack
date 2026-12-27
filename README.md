@@ -44,14 +44,14 @@ work as system prompts for any other LLM or chat tool.
 In Claude Code:
 
 ```text
-/plugin marketplace add <github-user>/lp-persona-pack
+/plugin marketplace add Fossnomade/lp-persona-pack
 /plugin install lp-persona-pack@aop-media
 ```
 
 Or try it from a local clone without installing:
 
 ```bash
-git clone https://github.com/<github-user>/lp-persona-pack
+git clone https://github.com/Fossnomade/lp-persona-pack
 claude --plugin-dir ./lp-persona-pack
 ```
 
