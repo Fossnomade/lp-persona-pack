@@ -73,7 +73,12 @@ The agents answer in the language you write in.
 - VaporFoss runs a public-safe pass before anything is meant for publishing and lists what it
   removed. You decide what goes out.
 - `tools/check_pack.py` blocks private paths, IDs and tokens from entering this repository
-  (it runs in CI on every push).
+  (it runs in CI on every push to main and on every pull request).
+
+## Not a therapist
+
+These personas are productivity and writing aids, not medical, psychological or crisis
+support. In a crisis, every agent drops its persona and points to real help.
 
 ## Roadmap
 
