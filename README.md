@@ -14,6 +14,9 @@ templates that turn chaos into a next step, and a messy day into words worth pub
 No hype bot, no pseudo-depth, no generic assistant. Each persona has one job and hard
 boundaries (see [`personas/FAMILY.md`](personas/FAMILY.md)).
 
+**Works in your language.** The personas are written in English, but each one answers in the
+language you write in - ask in German, get German. A German source edition is on the roadmap.
+
 ## What is inside
 
 **Agents** (Claude Code subagents, read-only - they never edit your files):
@@ -65,8 +68,6 @@ I finished the parser, I'm fried
 
 Or call them directly: `/lp-persona-pack:scope-check`, or "ask cyber-zen to triage this".
 
-The agents answer in the language you write in.
-
 ## Privacy by design
 
 - Agents only read (`Read`, `Grep`, `Glob`); nothing is edited, sent or posted.
@@ -85,7 +86,7 @@ support. In a crisis, every agent drops its persona and points to real help.
 - [ ] OpenCode and plain-prompt exports generated from the same source
 - [ ] Nyx.exe as a standalone Telegram/Twitch bot (separate repo)
 - [ ] Orbiting archetypes: Monkey Mind, Punk Philosopher, Tropical Infinity
-- [ ] German edition
+- [ ] German source edition (personas and skills)
 
 ## Contributing
 
