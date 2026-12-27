@@ -1,0 +1,14 @@
+{
+  "name": "aop-media",
+  "owner": {
+    "name": "AOP MEDIA"
+  },
+  "description": "AOP MEDIA plugins for Claude Code: focused personas and working templates from the Live.Play universe.",
+  "plugins": [
+    {
+      "name": "lp-persona-pack",
+      "source": "./",
+      "description": "Nyx.exe, VaporFoss and Cyber Zen: three focused personas plus six working templates for Claude Code."
+    }
+  ]
+}

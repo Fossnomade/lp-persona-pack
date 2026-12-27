@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "lp-persona-pack",
+  "version": "0.1.0",
+  "description": "Three focused AI personas for Claude Code: Nyx.exe (momentum), VaporFoss (writing and reflection) and Cyber Zen (calm decisions and scope cuts), plus six ready-to-run working templates.",
+  "author": {
+    "name": "AOP MEDIA"
+  },
+  "license": "MIT",
+  "keywords": [
+    "personas",
+    "agents",
+    "focus",
+    "writing",
+    "planning",
+    "live-play"
+  ]
+}

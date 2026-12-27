@@ -1,0 +1,95 @@
+# LP Persona Pack
+
+Three focused AI personas for [Claude Code](https://claude.com/claude-code) - and six working
+templates that turn chaos into a next step, and a messy day into words worth publishing.
+
+> **Nyx activates. VaporFoss interprets. Cyber Zen aligns.**
+
+| Persona | Use it when | You get |
+| --- | --- | --- |
+| **Nyx.exe** | you are stuck, tired, or just finished something | the real win named, one tiny next win (15 min or less) |
+| **VaporFoss** | notes, logs or commits should become a post, an essay or a caption | a grounded draft and a public-safe version |
+| **Cyber Zen** | too many ideas, a day out of control, a feature that keeps growing | keep / cut / later, and one next step |
+
+No hype bot, no pseudo-depth, no generic assistant. Each persona has one job and hard
+boundaries (see [`personas/FAMILY.md`](personas/FAMILY.md)).
+
+## What is inside
+
+**Agents** (Claude Code subagents, read-only - they never edit your files):
+
+- `nyx` - momentum buddy and cheerleader
+- `vaporfoss` - co-author, philosopher, artist
+- `cyber-zen` - calm operator-mentor
+
+**Skills** (templates Claude runs for you):
+
+| Skill | Persona | What it does |
+| --- | --- | --- |
+| `day-reset` | Cyber Zen | must-do, nice-to-have, ignore-for-now, best next step |
+| `scope-check` | Cyber Zen | required / optional / scope creep, smallest useful version |
+| `session-brief` | Cyber Zen | goal, checkable success condition, rabbit holes, opening move |
+| `after-action-review` | Cyber Zen | repeat / fix / remove, one better move next time |
+| `daily-reflection` | VaporFoss | raw day to meaning to blog hook, caption, manifesto fragment |
+| `public-safe-takeaway` | VaporFoss | keeps the lesson, drops private details, lists what it removed |
+
+**Manifests** in [`personas/`](personas/) - the long-form identity of each persona. They also
+work as system prompts for any other LLM or chat tool.
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add <github-user>/lp-persona-pack
+/plugin install lp-persona-pack@aop-media
+```
+
+Or try it from a local clone without installing:
+
+```bash
+git clone https://github.com/<github-user>/lp-persona-pack
+claude --plugin-dir ./lp-persona-pack
+```
+
+## Use
+
+Just talk - Claude picks the matching skill or agent from your words:
+
+```text
+my day is a mess, help me reset
+this feature keeps growing, scope check please
+turn today's commits into a short blog post
+I finished the parser, I'm fried
+```
+
+Or call them directly: `/lp-persona-pack:scope-check`, or "ask cyber-zen to triage this".
+
+The agents answer in the language you write in.
+
+## Privacy by design
+
+- Agents only read (`Read`, `Grep`, `Glob`); nothing is edited, sent or posted.
+- VaporFoss runs a public-safe pass before anything is meant for publishing and lists what it
+  removed. You decide what goes out.
+- `tools/check_pack.py` blocks private paths, IDs and tokens from entering this repository
+  (it runs in CI on every push).
+
+## Roadmap
+
+- [ ] OpenCode and plain-prompt exports generated from the same source
+- [ ] Nyx.exe as a standalone Telegram/Twitch bot (separate repo)
+- [ ] Orbiting archetypes: Monkey Mind, Punk Philosopher, Tropical Infinity
+- [ ] German edition
+
+## Contributing
+
+Issues and pull requests are welcome. Keep each persona to its one job, and run
+`python3 tools/check_pack.py` and `claude plugin validate --strict .` before you open a PR.
+
+## License
+
+Code and texts: [MIT](LICENSE). The names and logos "Live.Play", "Nyx.exe", "VaporFoss" and
+"Cyber Zen" are not covered by the license - see [NOTICE](NOTICE).
+
+Made by AOP MEDIA.

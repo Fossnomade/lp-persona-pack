@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.bak
+*.bak-*
+.DS_Store
+# local, never committed: extra private patterns for tools/check_pack.py
+.pack-denylist
