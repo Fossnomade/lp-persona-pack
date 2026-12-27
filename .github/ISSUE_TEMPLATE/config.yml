@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security or privacy finding
+    url: https://github.com/Fossnomade/lp-persona-pack/security/advisories/new
+    about: Private data, a broken crisis path or a weakened public-safe pass - reported privately, never in a public issue.
+  - name: How the personas are meant to work
+    url: https://github.com/Fossnomade/lp-persona-pack/blob/main/personas/FAMILY.md
+    about: Roles, hard boundaries and hand-offs. Read this before proposing a persona.

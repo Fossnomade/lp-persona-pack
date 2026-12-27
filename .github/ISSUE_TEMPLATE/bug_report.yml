@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the pack behaves wrong
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Private data in this repository, a weakened public-safe pass or a broken crisis path
+        are **not** bug reports. Use the Security tab instead - see
+        [SECURITY.md](../blob/main/SECURITY.md).
+  - type: input
+    id: what
+    attributes:
+      label: Which agent or skill?
+      placeholder: skills/scope-check
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: What you asked it to do
+      description: Paste your prompt. Remove anything private first.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pack version or commit
+      placeholder: v0.1.0

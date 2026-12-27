@@ -1,0 +1,38 @@
+name: Skill proposal
+description: Propose a new working template (skill)
+title: "[Skill] "
+labels: ["skill", "proposal"]
+body:
+  - type: input
+    id: trigger
+    attributes:
+      label: When should Claude run this?
+      description: The situation, not the name. This becomes the skill's description.
+      placeholder: The user finished a session and wants it turned into a journal entry.
+    validations:
+      required: true
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Which persona owns it?
+      options:
+        - Nyx.exe
+        - VaporFoss
+        - Cyber Zen
+        - None / unclear
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What does the user get back?
+      description: Be concrete about the shape - sections, lists, length.
+    validations:
+      required: true
+  - type: checkboxes
+    id: personal
+    attributes:
+      label: Personal material
+      options:
+        - label: This skill processes personal material (reflections, journals, anything meant for publishing) and therefore carries the crisis path and the public-safe pass.
+          required: false

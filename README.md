@@ -89,8 +89,13 @@ support. In a crisis, every agent drops its persona and points to real help.
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep each persona to its one job, and run
-`python3 tools/check_pack.py` and `claude plugin validate --strict .` before you open a PR.
+Issues and pull requests are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for how a
+persona gets accepted. The short version: every persona needs a crisis path, keeps one job,
+and `python3 tools/check_pack.py` has to print `clean` before you open a PR. New personas
+start as an issue, not as a pull request.
+
+Security and privacy findings go through the Security tab, never a public issue
+([SECURITY.md](SECURITY.md)). How we treat each other: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 

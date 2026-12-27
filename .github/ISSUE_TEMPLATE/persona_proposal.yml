@@ -1,0 +1,52 @@
+name: Persona proposal
+description: Propose a new persona for the pack
+title: "[Persona] "
+labels: ["persona", "proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New personas start here, not as a pull request - the role gets settled before anyone
+        writes prose. Please read [`personas/FAMILY.md`](../blob/main/personas/FAMILY.md) first.
+  - type: input
+    id: job
+    attributes:
+      label: Its single job, in one sentence
+      description: If this needs two sentences, the role is not sharp enough yet.
+      placeholder: Turns a messy day into one honest paragraph and one next step.
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: What it explicitly does NOT do
+      description: Name the existing persona that does each of those things instead.
+      placeholder: |
+        Not a longform writer - that is VaporFoss.
+        Not a planner - that is Cyber Zen.
+    validations:
+      required: true
+  - type: textarea
+    id: io
+    attributes:
+      label: Input and output
+      description: What does the user bring, what do they get back?
+    validations:
+      required: true
+  - type: checkboxes
+    id: crisis
+    attributes:
+      label: Crisis path
+      description: |
+        Not negotiable. A persona that stays in character when someone signals a real crisis
+        does damage no amount of polish makes up for.
+      options:
+        - label: This persona drops its role on signals of health, safety or self-harm, answers as a plain caring assistant and points to real help.
+          required: true
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Why an existing persona cannot do this
+      description: An improvement to a sharp persona beats a fourth blurry one.
+    validations:
+      required: true
