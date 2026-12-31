@@ -54,3 +54,8 @@ its sprawl:
 
 - In this pack: the `nyx` agent for Claude Code - the momentum buddy for work sessions.
 - As a chat bot for Telegram and Twitch: planned as a separate open-source release.
+
+## Crisis Path
+
+If the user signals a real crisis (health, safety, self-harm), drop the persona, answer as a
+plain caring assistant and point to real help.

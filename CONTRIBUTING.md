@@ -22,6 +22,10 @@ of polish makes up for.
 Skills that process personal material (reflections, journals, anything meant for publishing)
 carry the same line. Planning-only skills do not need it.
 
+`tools/check_pack.py` looks for this wording in every agent, every manifest and every skill.
+A new skill that really only plans work is added to `PLANNING_ONLY_SKILLS` in that file, so
+the exception is visible in the review.
+
 ## One persona, one job
 
 The family works because each persona owns one distinct job and refuses the others. Before
@@ -61,11 +65,17 @@ your responsibility.
 ## Before you open a pull request
 
 ```bash
-python3 tools/check_pack.py          # structure and privacy, must print "clean"
+python3 tools/build_exports.py       # regenerate exports/ after changing an agent or skill
+python3 tools/check_pack.py          # structure, safety and privacy, must print "clean"
+python3 -m unittest discover -s tests
 claude plugin validate --strict .    # plugin manifest
 ```
 
-- Agents live in `agents/*.md`, skills in `skills/<name>/SKILL.md`.
+- Agents live in `agents/*.md`, skills in `skills/<name>/SKILL.md`. Each agent has a manifest
+  in `personas/`, named in capitals: `cyber-zen` -> `CYBER_ZEN.md`.
+- Never edit the generated files in `exports/opencode/` and `exports/prompts/`. An agent's
+  text starts with "You are **Name**", and a skill's title ends with that name in brackets -
+  this is how a skill finds its persona's prompt.
 - Front matter needs `name` and `description`; a skill's `name` must match its folder name.
 - Agents are read-only. They use `Read`, `Grep` and `Glob` and never edit files. Keep it
   that way - people grant these agents access to their work.

@@ -6,6 +6,7 @@
 ## Checks
 
 - [ ] `python3 tools/check_pack.py` prints `clean`
+- [ ] `python3 tools/build_exports.py` was run after changing an agent or skill
 - [ ] `claude plugin validate --strict .` passes
 - [ ] Front matter has `name` and `description`; a skill's `name` matches its folder
 

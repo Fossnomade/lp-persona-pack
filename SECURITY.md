@@ -2,7 +2,7 @@
 
 ## What counts as a security issue here
 
-This pack ships Markdown and one Python script. It has no server, no network calls and no
+This pack ships Markdown and two small Python scripts. It has no server, no network calls and no
 user accounts, so the interesting risks are different from a normal repository:
 
 - **Private data in the repository or its history** - a home path, a real name, a chat ID, a

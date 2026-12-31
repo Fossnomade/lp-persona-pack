@@ -16,5 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Structure and privacy check
+      - name: Structure, safety and privacy check
         run: python3 tools/check_pack.py
+      - name: Exports match their source
+        run: python3 tools/build_exports.py --check
+      - name: Tests for the tools
+        run: python3 -m unittest discover -s tests -v

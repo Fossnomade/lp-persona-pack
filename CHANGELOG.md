@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.1.0 - unreleased
+## Unreleased
+
+- `exports/`: the personas as OpenCode agents and as self-contained plain prompts, generated
+  from `agents/` and `skills/` by `tools/build_exports.py`. CI fails when they are stale.
+- Fixed: the README recommended the manifests in `personas/` as system prompts, but they had
+  no crisis path. They carry it now, and the README points to `exports/prompts/` instead.
+- `tools/check_pack.py` now enforces the crisis path and the read-only tools of every agent.
+- Tests for both tools, run in CI.
+
+## 0.1.0 - 2026-12-27
 
 First release.
 

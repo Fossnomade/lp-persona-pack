@@ -6,6 +6,9 @@ Exit 0: clean. Exit 1: findings (printed as file:line: reason).
 Checks:
 - every agent (agents/*.md) and skill (skills/*/SKILL.md) has front matter with
   `name` and `description`, and a skill's name matches its folder;
+- every agent is read-only, and every agent has a manifest in personas/;
+- the crisis path (see CONTRIBUTING.md) stands word for word in every agent, in its
+  manifest and in every skill that is not listed as planning-only;
 - no text file contains private material: home paths, mail addresses outside an
   allow list, Telegram chat IDs, bot tokens, private keys, API keys.
 
@@ -37,6 +40,15 @@ PRIVATE_PATTERNS = [
 MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 MAIL_ALLOWED = re.compile(r"@(users\.noreply\.github\.com|example\.(com|org))$")
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+READ_ONLY_TOOLS = {"Read", "Grep", "Glob"}
+CRISIS_PATH = (
+    "If the user signals a real crisis (health, safety, self-harm), drop the persona, "
+    "answer as a plain caring assistant and point to real help."
+)
+# Skills that only plan work. Every other skill needs the crisis path, so a new one has to
+# carry it or be added here on purpose, visible in the review.
+PLANNING_ONLY_SKILLS = {"after-action-review", "day-reset", "scope-check", "session-brief"}
 
 
 def load_denylist() -> list[tuple[re.Pattern[str], str]]:
@@ -97,6 +109,37 @@ def check_structure() -> list[str]:
     return problems
 
 
+def has_crisis_path(path: Path) -> bool:
+    return CRISIS_PATH in " ".join(path.read_text(encoding="utf-8").split())
+
+
+def check_safety() -> list[str]:
+    problems = []
+    needs_crisis_path = []
+    for path in sorted((ROOT / "agents").glob("*.md")):
+        rel = path.relative_to(ROOT)
+        needs_crisis_path.append(path)
+        # Claude Code gives an agent without a `tools` field every tool there is.
+        tools = {tool.strip() for tool in (front_matter(path) or {}).get("tools", "").split(",")}
+        if tools == {""}:
+            problems.append(f"{rel}:1: front matter field 'tools' missing, the agent could edit files")
+        elif tools - READ_ONLY_TOOLS:
+            extra = ", ".join(sorted(tools - READ_ONLY_TOOLS))
+            problems.append(f"{rel}:1: agent is not read-only: {extra}")
+        manifest = ROOT / "personas" / (path.stem.upper().replace("-", "_") + ".md")
+        if manifest.is_file():
+            needs_crisis_path.append(manifest)
+        else:
+            problems.append(f"{rel}:1: manifest {manifest.relative_to(ROOT)} missing")
+    for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
+        if path.parent.name not in PLANNING_ONLY_SKILLS:
+            needs_crisis_path.append(path)
+    for path in needs_crisis_path:
+        if not has_crisis_path(path):
+            problems.append(f"{path.relative_to(ROOT)}:1: crisis path missing or reworded")
+    return problems
+
+
 def check_privacy() -> list[str]:
     patterns = PRIVATE_PATTERNS + load_denylist()
     problems = []
@@ -117,7 +160,7 @@ def check_privacy() -> list[str]:
 
 
 def main() -> int:
-    problems = check_structure() + check_privacy()
+    problems = check_structure() + check_safety() + check_privacy()
     for problem in problems:
         print(problem)
     if problems:

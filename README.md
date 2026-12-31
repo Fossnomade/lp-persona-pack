@@ -36,8 +36,10 @@ language you write in - ask in German, get German. A German source edition is on
 | `daily-reflection` | VaporFoss | raw day to meaning to blog hook, caption, manifesto fragment |
 | `public-safe-takeaway` | VaporFoss | keeps the lesson, drops private details, lists what it removed |
 
-**Manifests** in [`personas/`](personas/) - the long-form identity of each persona. They also
-work as system prompts for any other LLM or chat tool.
+**Manifests** in [`personas/`](personas/) - the long-form identity of each persona.
+
+**Exports** in [`exports/`](exports/) - the same personas for OpenCode, and as plain prompts
+for any other chat tool.
 
 ## Install
 
@@ -55,6 +57,13 @@ git clone https://github.com/Fossnomade/lp-persona-pack
 claude --plugin-dir ./lp-persona-pack
 ```
 
+### Without Claude Code
+
+- **Any chat tool:** copy one file from [`exports/prompts/`](exports/prompts/) into the system
+  prompt or custom instructions. The persona's templates are included.
+- **OpenCode:** copy the agents and skills into your OpenCode folder, see
+  [`exports/README.md`](exports/README.md).
+
 ## Use
 
 Just talk - Claude picks the matching skill or agent from your words:
@@ -70,7 +79,8 @@ Or call them directly: `/lp-persona-pack:scope-check`, or "ask cyber-zen to tria
 
 ## Privacy by design
 
-- Agents only read (`Read`, `Grep`, `Glob`); nothing is edited, sent or posted.
+- Agents only read (`Read`, `Grep`, `Glob`); nothing is edited, sent or posted. CI rejects an
+  agent with any other tool.
 - VaporFoss runs a public-safe pass before anything is meant for publishing and lists what it
   removed. You decide what goes out.
 - `tools/check_pack.py` blocks private paths, IDs and tokens from entering this repository
@@ -79,11 +89,12 @@ Or call them directly: `/lp-persona-pack:scope-check`, or "ask cyber-zen to tria
 ## Not a therapist
 
 These personas are productivity and writing aids, not medical, psychological or crisis
-support. In a crisis, every agent drops its persona and points to real help.
+support. In a crisis, every agent drops its persona and points to real help. CI rejects a
+persona without that rule.
 
 ## Roadmap
 
-- [ ] OpenCode and plain-prompt exports generated from the same source
+- [x] OpenCode and plain-prompt exports generated from the same source
 - [ ] Nyx.exe as a standalone Telegram/Twitch bot (separate repo)
 - [ ] Orbiting archetypes: Monkey Mind, Punk Philosopher, Tropical Infinity
 - [ ] German source edition (personas and skills)
