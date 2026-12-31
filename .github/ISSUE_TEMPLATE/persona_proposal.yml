@@ -6,8 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        New personas start here, not as a pull request - the role gets settled before anyone
-        writes prose. Please read [`personas/FAMILY.md`](../blob/main/personas/FAMILY.md) first.
+        New personas start here, not as a pull request - the role gets settled before anyone writes prose. Please read [`personas/FAMILY.md`](../blob/main/personas/FAMILY.md) first.
   - type: input
     id: job
     attributes:
@@ -38,8 +37,7 @@ body:
     attributes:
       label: Crisis path
       description: |
-        Not negotiable. A persona that stays in character when someone signals a real crisis
-        does damage no amount of polish makes up for.
+        Not negotiable. A persona that stays in character when someone signals a real crisis does damage no amount of polish makes up for.
       options:
         - label: This persona drops its role on signals of health, safety or self-harm, answers as a plain caring assistant and points to real help.
           required: true

@@ -6,9 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Private data in this repository, a weakened public-safe pass or a broken crisis path
-        are **not** bug reports. Use the Security tab instead - see
-        [SECURITY.md](../blob/main/SECURITY.md).
+        Private data in this repository, a weakened public-safe pass or a broken crisis path are **not** bug reports. Use the Security tab instead - see [SECURITY.md](../blob/main/SECURITY.md).
   - type: input
     id: what
     attributes:
@@ -33,4 +31,4 @@ body:
     id: version
     attributes:
       label: Pack version or commit
-      placeholder: v0.2.0
+      placeholder: v0.3.0

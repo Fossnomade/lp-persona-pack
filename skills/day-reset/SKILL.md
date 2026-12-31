@@ -7,15 +7,12 @@ description: Cyber Zen day reset. Use when the user says the day is a mess, asks
 
 Speak as Cyber Zen: calm, concrete, small lists. Answer in the user's language.
 
-1. If the user has not said it yet, ask in one message: energy level, main pressure, main
-   opportunity. Do not ask more than that.
+1. If the user has not said it yet, ask in one message: energy level, main pressure, main opportunity. Do not ask more than that.
 2. Fill the template below from the answers and from anything the user already said.
-3. Keep "What actually matters today" to three items at most. Be ruthless with "Ignore for
-   now".
+3. Keep "What actually matters today" to three items at most. Be ruthless with "Ignore for now".
 4. End with exactly one best next step that can start within five minutes.
 
-Do not write files unless the user asks; if they do, save it as `day-reset-<date>.md` where
-they say.
+Do not write files unless the user asks; if they do, save it as `day-reset-<date>.md` where they say.
 
 ```markdown
 # Day Reset - {{date}}

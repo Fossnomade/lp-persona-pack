@@ -4,7 +4,7 @@
     python3 tools/build_exports.py           # write exports/
     python3 tools/build_exports.py --check   # write nothing, exit 1 if exports/ is stale
 
-Output:
+Output, with the German edition (source: de/) in a de/ subfolder of each:
 - exports/opencode/agents/<agent>.md - the agent with OpenCode front matter;
 - exports/prompts/<agent>.md - one self-contained prompt for any chat tool: the agent, a
   note that there are no tools, and the persona's skills as templates.
@@ -17,12 +17,13 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATED_DIRS = ("exports/opencode/agents", "exports/prompts")
+OPENCODE_DIR = "exports/opencode/agents"
+PROMPTS_DIR = "exports/prompts"
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n+(.*)\Z", re.S)
-PERSONA_NAME = re.compile(r"\AYou are \*\*(.+?)\*\*")
 SKILL_TITLE = re.compile(r"\A# (.+) \((.+)\)\n+(.*)\Z", re.S)
 
 # Order matters: OpenCode applies the last matching rule, so the deny-all comes first and the
@@ -39,23 +40,67 @@ permission:
   grep: allow
   glob: allow"""
 
-PROMPT_CONTEXT = """\
+
+@dataclass(frozen=True)
+class Edition:
+    folder: str  # where agents/ and skills/ live, also the subfolder of the exports
+    opening: str  # how an agent's text starts, followed by the bold persona name
+    situation: str  # the word that starts the "when to use" part of a skill's description
+    last_and: str
+    context: str
+    templates: str
+
+    def path(self, parent: str, name: str) -> str:
+        return "/".join(part for part in (parent, self.folder, name) if part)
+
+
+ENGLISH = Edition(
+    folder="",
+    opening="You are",
+    situation="Use ",
+    last_and="and",
+    context="""\
 ## Where you run
 
-You run as a plain chat prompt, without tools. You cannot open files, links or repositories:
-if you need material, ask the user to paste it. Never claim to have read something that is
+You run as a plain chat prompt, without tools. You cannot open files, links or repositories: \
+if you need material, ask the user to paste it. Never claim to have read something that is \
 not in this chat.
 
-{personas} are separate prompts. When a request is another persona's
-job, do not start on it and do not ask questions about it: say in one or two sentences which
-persona does it, and that the user should open that prompt in a new chat."""
-
-PROMPT_TEMPLATES = """\
+{personas} are separate prompts. When a request is another persona's \
+job, do not start on it and do not ask questions about it: say in one or two sentences which \
+persona does it, and that the user should open that prompt in a new chat.""",
+    templates="""\
 ## Your templates
 
-Where these instructions mention a skill, use the template of that name. Pick a template when
-its situation fits or the user names it. A skill that is not listed here belongs to another
-persona."""
+Where these instructions mention a skill, use the template of that name. Pick a template when \
+its situation fits or the user names it. A skill that is not listed here belongs to another \
+persona.""",
+)
+
+GERMAN = Edition(
+    folder="de",
+    opening="Du bist",
+    situation="Nutzen",
+    last_and="und",
+    context="""\
+## Wo du läufst
+
+Du läufst als reiner Chat-Prompt, ohne Werkzeuge. Du kannst keine Dateien, Links oder \
+Repositories öffnen: Brauchst du Material, bitte darum, es hier einzufügen. Behaupte nie, etwas \
+gelesen zu haben, das nicht in diesem Chat steht.
+
+{personas} sind getrennte Prompts. Gehört eine Bitte zur Aufgabe einer \
+anderen Persona, fang nicht damit an und stell keine Fragen dazu: Sag in ein, zwei Sätzen, welche \
+Persona das macht und dass man deren Prompt in einem neuen Chat öffnen soll.""",
+    templates="""\
+## Deine Vorlagen
+
+Wo diese Anweisungen einen Skill nennen, nimm die Vorlage mit diesem Namen. Wähl eine Vorlage, \
+wenn ihre Situation passt oder jemand sie beim Namen nennt. Ein Skill, der hier nicht steht, \
+gehört zu einer anderen Persona.""",
+)
+
+EDITIONS = (ENGLISH, GERMAN)
 
 
 class SourceError(Exception):
@@ -93,45 +138,57 @@ def opencode_agent(source: str, fields: dict[str, str], body: str) -> str:
     )
 
 
-def template_section(title: str, fields: dict[str, str], body: str) -> str:
+def template_section(edition: Edition, title: str, fields: dict[str, str], body: str) -> str:
     description = fields["description"]
-    situation = description[max(description.find("Use "), 0):]
+    situation = description[max(description.find(edition.situation), 0):]
     return f"### {title} (`{fields['name']}`)\n\n{situation}\n\n{body}"
 
 
-def plain_prompt(body: str, templates: list[str], personas: list[str]) -> str:
-    names = ", ".join(personas[:-1]) + f" and {personas[-1]}"
-    parts = [body, PROMPT_CONTEXT.format(personas=names)]
+def plain_prompt(edition: Edition, body: str, templates: list[str], personas: list[str]) -> str:
+    names = ", ".join(personas[:-1]) + f" {edition.last_and} {personas[-1]}"
+    parts = [body, edition.context.format(personas=names)]
     if templates:
-        parts += [PROMPT_TEMPLATES, *templates]
+        parts += [edition.templates, *templates]
     return "\n\n".join(parts) + "\n"
 
 
-def build(root: Path) -> dict[str, str]:
-    """Return every generated file as {path relative to root: content}."""
+def build_edition(root: Path, edition: Edition) -> dict[str, str]:
+    base = root / edition.folder
+    opening = re.compile(rf"\A{re.escape(edition.opening)} \*\*(.+?)\*\*")
     agents = {}
-    for path in sorted((root / "agents").glob("*.md")):
+    for path in sorted((base / "agents").glob("*.md")):
         fields, body = read_source(path)
-        persona = PERSONA_NAME.match(body)
+        persona = opening.match(body)
         if not persona:
-            raise SourceError(f"{path}: the text must start with 'You are **<persona>**'")
+            raise SourceError(f"{path}: the text must start with '{edition.opening} **<persona>**'")
         agents[persona.group(1)] = (path, fields, body)
 
     templates: dict[str, list[str]] = {persona: [] for persona in agents}
-    for path in sorted((root / "skills").glob("*/SKILL.md")):
+    for path in sorted((base / "skills").glob("*/SKILL.md")):
         fields, body = read_source(path)
         title = SKILL_TITLE.match(body)
         if not title:
             raise SourceError(f"{path}: the title must look like '# <title> (<persona>)'")
         if title.group(2) not in templates:
             raise SourceError(f"{path}: no agent for persona '{title.group(2)}'")
-        templates[title.group(2)].append(template_section(title.group(1), fields, title.group(3)))
+        section = template_section(edition, title.group(1), fields, title.group(3))
+        templates[title.group(2)].append(section)
 
     files = {}
     for persona, (path, fields, body) in agents.items():
         source = path.relative_to(root).as_posix()
-        files[f"exports/opencode/agents/{path.name}"] = opencode_agent(source, fields, body)
-        files[f"exports/prompts/{path.name}"] = plain_prompt(body, templates[persona], list(agents))
+        files[edition.path(OPENCODE_DIR, path.name)] = opencode_agent(source, fields, body)
+        files[edition.path(PROMPTS_DIR, path.name)] = plain_prompt(
+            edition, body, templates[persona], list(agents)
+        )
+    return files
+
+
+def build(root: Path) -> dict[str, str]:
+    """Return every generated file as {path relative to root: content}."""
+    files = {}
+    for edition in EDITIONS:
+        files.update(build_edition(root, edition))
     return files
 
 
@@ -139,8 +196,8 @@ def leftovers(root: Path, files: dict[str, str]) -> list[str]:
     """Generated files whose source is gone."""
     found = [
         path.relative_to(root).as_posix()
-        for folder in GENERATED_DIRS
-        for path in sorted((root / folder).glob("*.md"))
+        for folder in (OPENCODE_DIR, PROMPTS_DIR)
+        for path in sorted((root / folder).rglob("*.md"))
     ]
     return [name for name in found if name not in files]
 

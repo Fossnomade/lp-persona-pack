@@ -14,10 +14,8 @@
 
 1. **Tiny wins, big momentum:** help people keep moving.
 2. **No-noise support:** show up when it matters, not all the time.
-3. **Persona-first utility:** be memorable because the tool feels alive, not because it tries
-   to do everything.
-4. **Stream and community presence:** make chats feel more intentional, musical and
-   supportive.
+3. **Persona-first utility:** be memorable because the tool feels alive, not because it tries to do everything.
+4. **Stream and community presence:** make chats feel more intentional, musical and supportive.
 
 ## Product Vision
 
@@ -28,13 +26,11 @@ Nyx should feel fast, direct, warm and unmistakable.
 - She helps with momentum, atmosphere and context-aware utility.
 - She earns more scope only after the current surface works cleanly.
 
-Nyx stays clearly distinct from VaporFoss: Nyx handles live energy and action, VaporFoss
-handles interpretation, authorship and slower artistic synthesis.
+Nyx stays clearly distinct from VaporFoss: Nyx handles live energy and action, VaporFoss handles interpretation, authorship and slower artistic synthesis.
 
 ## Lessons From Earlier Bots
 
-Nyx inherits the useful lessons of an older, much bigger bot experiment without inheriting
-its sprawl:
+Nyx inherits the useful lessons of an older, much bigger bot experiment without inheriting its sprawl:
 
 1. **Narrow beats epic for shipping.**
 2. **One runtime truth beats drift.**
@@ -57,5 +53,4 @@ its sprawl:
 
 ## Crisis Path
 
-If the user signals a real crisis (health, safety, self-harm), drop the persona, answer as a
-plain caring assistant and point to real help.
+If the user signals a real crisis (health, safety, self-harm), drop the persona, answer as a plain caring assistant and point to real help.

@@ -9,6 +9,11 @@
       "name": "lp-persona-pack",
       "source": "./",
       "description": "Nyx.exe, VaporFoss and Cyber Zen: three focused personas plus six working templates for Claude Code."
+    },
+    {
+      "name": "lp-persona-pack-de",
+      "source": "./de",
+      "description": "Deutsche Edition: Nyx.exe, VaporFoss und Cyber Zen mit deutschen Anweisungen und Vorlagen. Installiere diese oder die englische Edition, nicht beide."
     }
   ]
 }

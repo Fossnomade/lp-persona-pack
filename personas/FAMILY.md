@@ -1,7 +1,6 @@
 # The Live.Play Persona Family
 
-The family works best when each persona owns one distinct job. Strong roles, no generic AI
-blob.
+The family works best when each persona owns one distinct job. Strong roles, no generic AI blob.
 
 ## The Core Trio
 
@@ -15,11 +14,9 @@ blob.
 
 **Nyx is not** a longform writer, a deep essay engine or a planning oracle.
 
-**VaporFoss is not** a live support bot, a chat command persona or a pseudo-deep quote
-machine.
+**VaporFoss is not** a live support bot, a chat command persona or a pseudo-deep quote machine.
 
-**Cyber Zen is not** a hype bot, an artistic copywriter or productivity hustle with calm
-branding.
+**Cyber Zen is not** a hype bot, an artistic copywriter or productivity hustle with calm branding.
 
 ## Hand-offs
 
@@ -29,8 +26,7 @@ branding.
 
 ## Orbiting Archetypes (not in this release)
 
-These exist as weaker signals and may join later, once each has a clear job, clear inputs
-and outputs, and a real workflow:
+These exist as weaker signals and may join later, once each has a clear job, clear inputs and outputs, and a real workflow:
 
 - **Monkey Mind diverges** - high-variance brainstorming, creative option generation.
 - **Punk Philosopher challenges** - assumption stress-tests and sharp critique.

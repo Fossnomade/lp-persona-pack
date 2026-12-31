@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "lp-persona-pack-de",
+  "version": "0.3.0",
+  "description": "Deutsche Edition: drei KI-Personas für Claude Code mit je einer klaren Aufgabe. Nyx.exe (Momentum), VaporFoss (Schreiben und Reflexion) und Cyber Zen (ruhig entscheiden, Umfang kürzen), dazu sechs fertige Arbeitsvorlagen.",
+  "author": {
+    "name": "AOP MEDIA"
+  },
+  "license": "MIT",
+  "keywords": [
+    "personas",
+    "agents",
+    "focus",
+    "writing",
+    "planning",
+    "german",
+    "deutsch",
+    "live-play"
+  ]
+}
