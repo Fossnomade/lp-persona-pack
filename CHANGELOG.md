@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-31
 
 - `exports/`: the personas as OpenCode agents and as self-contained plain prompts, generated
   from `agents/` and `skills/` by `tools/build_exports.py`. CI fails when they are stale.
